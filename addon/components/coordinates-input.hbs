@@ -8,12 +8,21 @@
             <span class="text-sky-500 hover:text-sky-600">Select from map</span>
         </dd.Trigger>
         <dd.Content class="bg-transparent min-w-500px">
-            <div class="coordinates-input-map-container rounded shadow-md w-60 h-60 relative my-3 {{@mapContainerClass}}">
+            <div class="pb-3 flex items-center gap-2  bg-gray-100 dark:bg-gray-800" > 
+              <a href="#" class="{{@wrapperClass}} next-dd-item flex mt-3">
+                    <Toggle @isToggled={{this.canEdit}} @onToggle={{fn (mut this.canEdit)}} />
+                    <span class="ml-1">
+                       Habilitar cambiar punto en el mapa
+                    </span>
+                </a>
+            </div>
+            <div class="coordinates-input-map-container rounded shadow-md w-60 h-60 relative my-3 bg-gray-100  dark:bg-gray-800{{@mapContainerClass}}">
                 <LeafletMap
                     class={{@leafletMapClass}}
                     @lat={{this.mapLat}}
                     @lng={{this.mapLng}}
                     @zoomControl={{this.zoomControl}}
+                    @scrollWheelZoom={{false}}
                     @zoom={{this.zoom}}
                     @onLoad={{this.onMapLoaded}}
                     @onMoveend={{this.setCoordinatesFromMap}}
@@ -21,6 +30,7 @@
                     as |layers|
                 >
                     <layers.tile @url={{this.tileSourceUrl}} />
+                 
                 </LeafletMap>
                 <div class="coordinates-input-zoom-controls {{@zoomControlClass}}">
                     <div class="coordinates-input-zoom-controls-container {{@zoomControlContainerClass}}">

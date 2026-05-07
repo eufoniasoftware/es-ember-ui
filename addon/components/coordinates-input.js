@@ -29,12 +29,13 @@ export default class CoordinatesInputComponent extends Component {
     @tracked tileSourceUrl = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png';
     @tracked mapTheme = 'light';
     @tracked disabled = false;
+    @tracked canEdit = false;
 
     /**
      * Constructor for CoordinatesInputComponent. Sets initial map coordinates and values.
      * @memberof CoordinatesInputComponent
      */
-    constructor(owner, { onInit, value, darkMode = false, zoom = 9, zoomControl = false, disabled = false }) {
+    constructor(owner, { onInit, value, darkMode = false, zoom = 14, zoomControl = false, disabled = false }) {
         super(...arguments);
         this.setInitialMapCoordinates();
         this.setInitialValueFromPoint(value);
@@ -188,6 +189,9 @@ export default class CoordinatesInputComponent extends Component {
      * @memberof CoordinatesInputComponent
      */
     @action setCoordinatesFromMap(event) {
+        if (!this.canEdit) {
+            return;
+        }
         const { onUpdatedFromMap } = this.args;
         const { target } = event;
         const center = target.getCenter();
